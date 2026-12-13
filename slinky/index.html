@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slinky — Minecraft 1.7.10 & 1.8.9 ghost client</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgMain: '#121212',
+                        bgCard: '#171717',
+                        bgElevated: '#1f1f1f',
+                        borderSubtle: '#262626',
+                        accentOrange: '#ff5d00',
+                        accentPink: '#ff1f5a',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Signature Slinky Brand Gradient */
+        .slinky-gradient-text {
+            background: linear-gradient(95deg, #ff6b00 0%, #ff3b2f 48%, #ff1e56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Bottom fade mask for UI mockups matching screenshot */
+        .mockup-fade-bottom {
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        /* Custom Toggle Switch Styling */
+        .slinky-toggle {
+            width: 34px;
+            height: 18px;
+            border-radius: 9999px;
+            position: relative;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .slinky-toggle.off {
+            background-color: #242424;
+            border: 1px solid #363636;
+        }
+        .slinky-toggle.on {
+            background-color: #692c11;
+            border: 1px solid #9e4219;
+        }
+        .slinky-toggle-knob {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            position: absolute;
+            top: 2px;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+        .slinky-toggle.off .slinky-toggle-knob {
+            transform: translateX(2px);
+            background-color: #6b6b6b;
+        }
+        .slinky-toggle.on .slinky-toggle-knob {
+            transform: translateX(18px);
+            background-color: #ff6210;
+        }
+
+        /* Subtle smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#ff3b2f]/30 selection:text-white">
+
+    <!-- Top Navigation Bar (Floating Pill) -->
+    <header class="w-full pt-5 px-4 sm:px-6 sticky top-0 z-50">
+        <nav class="max-w-[920px] mx-auto bg-[#161616]/90 backdrop-blur-md border border-[#282828] rounded-full px-5 sm:px-6 h-[50px] flex items-center justify-between shadow-lg shadow-black/30">
+            <!-- Left Brand -->
+            <a href="#" class="text-[17px] font-extrabold tracking-tight text-white hover:opacity-90 transition-opacity">
+                slinky
+            </a>
+
+            <!-- Right Links -->
+            <div class="flex items-center space-x-4 sm:space-x-7 text-[13.5px] font-medium text-[#d4d4d4]">
+                <a href="#purchase" class="hover:text-white transition-colors">Purchase</a>
+                <a href="#docs" class="hover:text-white transition-colors">Docs</a>
+                <a href="#changelog" class="hover:text-white transition-colors">Changelog</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Hero Section -->
+        <section class="pt-20 sm:pt-28 pb-24 sm:pb-32 px-4 text-center flex flex-col items-center justify-center">
+            <!-- Giant Slinky Gradient Wordmark -->
+            <h1 class="slinky-gradient-text text-[76px] sm:text-[104px] md:text-[118px] font-extrabold tracking-[-0.045em] leading-[1.02] select-none mb-4">
+                slinky
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-[15.5px] sm:text-[17px] text-[#b8b8b8] font-normal tracking-[-0.01em] mb-9">
+                Minecraft <strong class="font-bold text-white">1.7.10</strong> &amp; <strong class="font-bold text-white">1.8.9</strong> ghost client
+            </p>
+
+            <!-- Primary CTA Button -->
+            <a href="#features" class="inline-flex items-center justify-center gap-2 bg-[#f5f5f5] hover:bg-white text-[#121212] font-semibold text-[15px] px-6 py-3.5 rounded-[14px] shadow-md transition-all duration-150 hover:scale-[1.02] active:scale-[0.99]">
+                <span>Get started</span>
+                <svg class="w-4 h-4 stroke-[2.2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- Feature Section 1: Feature-packed (Piercing UI Mockup on Left, Copy on Right) -->
+        <section id="features" class="max-w-[920px] mx-auto px-5 sm:px-6 py-14 sm:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+                
+                <!-- Left Column: Static Piercing Module Card -->
+                <div class="md:col-span-6 flex justify-center md:justify-start">
+                    <div class="w-full max-w-[385px] bg-[#161616] border border-[#2a2a2a] rounded-[14px] p-4 sm:p-5 shadow-2xl mockup-fade-bottom select-none">
+                        <!-- Card Header -->
+                        <div class="flex items-center justify-between mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[14px] font-semibold text-[#e5e5e5]">Piercing</span>
+                                <span class="bg-[#282828] text-[#8e8e8e] text-[10px] font-semibold tracking-wider px-1.5 py-[2px] rounded-[4px] uppercase">
+                                    NONE
+                                </span>
+                            </div>
+                            <!-- Main Module Toggle (Static) -->
+                            <div class="slinky-toggle off cursor-default">
+                                <span class="slinky-toggle-knob"></span>
+                            </div>
+                        </div>
+
+                        <!-- Description Row -->
+                        <div class="flex items-center gap-2.5 text-[12px] text-[#8e8e8e] pb-3.5 mb-3 border-b border-[#222222]">
+                            <span class="w-4 h-4 rounded-[3px] bg-[#2a2a2a] border border-[#3a3a3a] flex items-center justify-center text-[#d4d4d4] font-mono text-[11px] leading-none">
+                                -
+                            </span>
+                            <span>Allows hitting entities through obstructions.</span>
+                        </div>
+
+                        <!-- Settings List -->
+                        <div class="space-y-2.5 text-[12.5px]">
+                            <!-- Sub-header -->
+                            <div class="text-[#a3a3a3] font-medium pt-0.5">
+                                Always hit through
+                            </div>
+
+                            <!-- Sort targets by display -->
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="text-[#a3a3a3] whitespace-nowrap">Sort targets by</span>
+                                <div class="flex-1 max-w-[195px] bg-[#1b1b1b] border border-[#323232] rounded-full py-[3px] px-3 text-center text-[11.5px] text-[#d4d4d4]">
+                                    Hurt time
+                                </div>
+                            </div>
+
+                            <!-- Toggle Row 1: Non-player entities (ON) -->
+                            <div class="flex items-center justify-between pt-0.5">
+                                <span class="text-[#a3a3a3]">Non-player entities</span>
+                                <div class="slinky-toggle on cursor-default">
+                                    <span class="slinky-toggle-knob"></span>
+                                </div>
+                            </div>
+
+                            <!-- Toggle Row 2: Friendlies (ON) -->
+                            <div class="flex items-center justify-between">
+                                <span class="text-[#a3a3a3]">Friendlies</span>
+                                <div class="slinky-toggle on cursor-default">
+                                    <span class="slinky-toggle-knob"></span>
+                                </div>
+                            </div>
+
+                            <!-- Toggle Row 3: Bots (OFF) -->
+                            <div class="flex items-center justify-between">
+                                <span class="text-[#787878]">Bots</span>
+                                <div class="slinky-toggle off cursor-default">
+                                    <span class="slinky-toggle-knob"></span>
+                                </div>
+                            </div>
+
+                            <!-- Toggle Row 4: Enemies (OFF) -->
+                            <div class="flex items-center justify-between pb-2">
+                                <span class="text-[#666666]">Enemies</span>
+                                <div class="slinky-toggle off cursor-default">
+                                    <span class="slinky-toggle-knob"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Feature Copy -->
+                <div class="md:col-span-6 text-left">
+                    <h2 class="text-[34px] sm:text-[40px] font-extrabold tracking-[-0.03em] text-white leading-[1.12] mb-4">
+                        Feature-packed.
+                    </h2>
+                    <p class="text-[15.5px] text-[#9e9e9e] leading-[1.65] mb-6 max-w-[410px]">
+                        Slinky is a Minecraft ghost client. Including <span class="text-[#ff5d00] font-semibold">50+</span> modules, it ensures a great experience no matter what gamemode you're playing.
+                    </p>
+                    <a href="#modules" class="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-white hover:text-[#ff5d00] transition-colors group">
+                        <span>View modules</span>
+                        <svg class="w-4 h-4 stroke-[2.2] transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Feature Section 2: Injectable (Copy on Left, ./slinky-loader Window on Right) -->
+        <section class="max-w-[920px] mx-auto px-5 sm:px-6 py-16 sm:py-24">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+                
+                <!-- Left Column: Injectable Copy -->
+                <div class="md:col-span-6 order-2 md:order-1 text-left">
+                    <h2 class="text-[34px] sm:text-[40px] font-extrabold tracking-[-0.03em] text-white leading-[1.12] mb-4">
+                        Injectable.
+                    </h2>
+                    <p class="text-[15.5px] text-[#9e9e9e] leading-[1.65] mb-6 max-w-[400px]">
+                        Slinky injects into Minecraft <span class="text-white font-medium">1.7.10</span> and <span class="text-white font-medium">1.8.9</span>. Supports Vanilla, Forge, Ornithe<sup class="text-[10px] text-[#737373] ml-0.5">1</sup>, Lunar<sup class="text-[10px] text-[#737373] ml-0.5">2</sup> and Badlion<sup class="text-[10px] text-[#737373] ml-0.5">2</sup>.
+                    </p>
+                    <a href="#requirements" class="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-white hover:text-[#ff5d00] transition-colors group mb-7">
+                        <span>System requirements</span>
+                        <svg class="w-4 h-4 stroke-[2.2] transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+
+                    <!-- Footnotes -->
+                    <div class="space-y-1 text-[11.5px] text-[#666666] leading-relaxed">
+                        <p><sup class="mr-1">1</sup>Ornithe is only supported on 1.8.9.</p>
+                        <p><sup class="mr-1">2</sup>Third party clients can always break compatibility in the future.</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: ./slinky-loader Terminal Window -->
+                <div class="md:col-span-6 order-1 md:order-2 flex justify-center md:justify-end">
+                    <div class="w-full max-w-[395px] bg-[#161616] border border-[#2c2c2c] rounded-[12px] overflow-hidden shadow-2xl mockup-fade-bottom select-none">
+                        <!-- Window Title Bar (Matches screenshot bottom-right peek) -->
+                        <div class="bg-[#1b1b1b] border-b border-[#262626] px-3.5 py-2 flex items-center justify-between">
+                            <!-- Left App Icon -->
+                            <div class="flex items-center gap-2">
+                                <span class="w-4 h-4 rounded-[3px] bg-[#262626] border border-[#383838] flex items-center justify-center text-[9px] font-mono font-bold text-[#ff5d00]">
+                                    &gt;_
+                                </span>
+                            </div>
+
+                            <!-- Center Title -->
+                            <div class="text-[12px] font-mono text-[#d4d4d4] tracking-tight">
+                                ./slinky-loader
+                            </div>
+
+                            <!-- Right Window Controls (Chevron down, Chevron up, Close X) -->
+                            <div class="flex items-center gap-2.5 text-[#8e8e8e]">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                                </svg>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Loader Body Content -->
+                        <div class="p-4 font-mono text-[11.5px] space-y-2.5 text-[#a3a3a3]">
+                            <div class="flex items-center justify-between text-[#737373]">
+                                <span>[loader] Authenticating session...</span>
+                                <span class="text-[#22c55e]">OK</span>
+                            </div>
+                            <div class="flex items-center justify-between text-[#737373]">
+                                <span>[loader] Searching for JVM instances...</span>
+                                <span class="text-[#d4d4d4]">1 found</span>
+                            </div>
+                            <div class="bg-[#1c1c1c] border border-[#2a2a2a] rounded-[8px] p-2.5 space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-white font-semibold">Lunar Client (1.8.9)</span>
+                                    <span class="text-[10px] bg-[#2a2a2a] text-[#ff5d00] px-1.5 py-0.5 rounded">PID 14820</span>
+                                </div>
+                                <div class="text-[10.5px] text-[#787878]">
+                                    Ready to inject • Press INSERT in-game
+                                </div>
+                            </div>
+                            <div class="pt-1 flex justify-end">
+                                <span class="bg-[#ff5d00] text-white font-sans font-semibold text-[11.5px] px-3.5 py-1.5 rounded-[7px]">
+                                    Inject
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Feature Section 3: Flexible (Profiles Tab UI on Left, Copy on Right) -->
+        <section class="max-w-[920px] mx-auto px-5 sm:px-6 py-16 sm:py-24">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center">
+                
+                <!-- Left Column: Profiles Tab Mockup -->
+                <div class="md:col-span-6 flex justify-center md:justify-start">
+                    <div class="w-full max-w-[385px] bg-[#161616] border border-[#2a2a2a] rounded-[14px] p-4 sm:p-5 shadow-2xl mockup-fade-bottom select-none">
+                        <!-- Top Tabs Bar -->
+                        <div class="flex items-center gap-1.5 pb-3.5 mb-3.5 border-b border-[#222222] text-[11.5px] font-medium">
+                            <span class="px-2.5 py-1 rounded-[6px] text-[#787878]">Combat</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-[#787878]">Visuals</span>
+                            <span class="px-2.5 py-1 rounded-[6px] text-[#787878]">Utility</span>
+                            <span class="px-2.5 py-1 rounded-[6px] bg-[#262626] text-white font-semibold">Profiles</span>
+                        </div>
+
+                        <!-- Profile List -->
+                        <div class="space-y-2 text-[12px]">
+                            <!-- Active Profile -->
+                            <div class="flex items-center justify-between bg-[#1e1e1e] border border-[#ff5d00]/50 rounded-[8px] px-3 py-2.5">
+                                <div>
+                                    <div class="text-white font-semibold flex items-center gap-2">
+                                        <span>Hypixel Main</span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#ff5d00]"></span>
+                                    </div>
+                                    <div class="text-[10.5px] text-[#787878]">Closet • 3.05 - 3.18 Reach</div>
+                                </div>
+                                <span class="text-[10.5px] font-medium text-[#ff5d00]">Loaded</span>
+                            </div>
+
+                            <!-- Secondary Profile 1 -->
+                            <div class="flex items-center justify-between bg-[#191919] border border-[#262626] rounded-[8px] px-3 py-2.5">
+                                <div>
+                                    <div class="text-[#d4d4d4] font-medium">Minemen Ranked</div>
+                                    <div class="text-[10.5px] text-[#6e6e6e]">Subtle • 92% Velocity</div>
+                                </div>
+                                <span class="text-[10px] text-[#787878]">Load</span>
+                            </div>
+
+                            <!-- Secondary Profile 2 -->
+                            <div class="flex items-center justify-between bg-[#191919] border border-[#262626] rounded-[8px] px-3 py-2.5">
+                                <div>
+                                    <div class="text-[#a3a3a3] font-medium">Bedwars Rush</div>
+                                    <div class="text-[10.5px] text-[#616161]">Hybrid • FastPlace + Bridge</div>
+                                </div>
+                                <span class="text-[10px] text-[#666666]">Load</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Flexible Copy -->
+                <div class="md:col-span-6 text-left">
+                    <h2 class="text-[34px] sm:text-[40px] font-extrabold tracking-[-0.03em] text-white leading-[1.12] mb-4">
+                        Flexible.
+                    </h2>
+                    <p class="text-[15.5px] text-[#9e9e9e] leading-[1.65] mb-6 max-w-[400px]">
+                        Configure your Slinky settings to be as subtle or as blatant as you want, the choice is up to you.
+                    </p>
+                    <a href="#profile-generator" class="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-white hover:text-[#ff5d00] transition-colors group">
+                        <span>Generate a profile</span>
+                        <svg class="w-4 h-4 stroke-[2.2] transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#222222] mt-12">
+        <div class="max-w-[920px] mx-auto px-5 sm:px-6 py-12 sm:py-14">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-8 text-[13px]">
+                
+                <!-- Company Legal Info -->
+                <div class="sm:col-span-6 space-y-1.5 text-[#787878]">
+                    <div class="text-white font-semibold text-[14px] mb-2">Slinkware</div>
+                    <p>Postbus 1034, 8300BA Emmeloord, The Netherlands</p>
+                    <p>KVK 90583493</p>
+                    <p>VAT NL004831163B50</p>
+                </div>
+
+                <!-- Legal Links -->
+                <div class="sm:col-span-3 flex flex-col space-y-2.5 text-[#9e9e9e]">
+                    <a href="#refund" class="hover:text-white transition-colors">Refund policy</a>
+                    <a href="#privacy" class="hover:text-white transition-colors">Privacy policy</a>
+                    <a href="#terms" class="hover:text-white transition-colors">Terms of service</a>
+                    <a href="#requirements" class="hover:text-white transition-colors">Requirements</a>
+                </div>
+
+                <!-- Product & Community Links -->
+                <div class="sm:col-span-3 flex flex-col space-y-2.5 text-[#9e9e9e]">
+                    <a href="#generator" class="hover:text-white transition-colors">Profile generator</a>
+                    <a href="#telegram" class="hover:text-white transition-colors">Telegram</a>
+                    <a href="#download" class="hover:text-white transition-colors">Download</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
